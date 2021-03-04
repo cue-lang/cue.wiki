@@ -87,6 +87,8 @@ a: conflicting values 41 and 42:
 
 Someone investigating the problem can then trivially run [`txtar-x`](https://pkg.go.dev/github.com/rogpeppe/go-internal/cmd/txtar-x) to do the reverse, expanding this archive, at which point they will have an identical local setup and should be able to reproduce the problem.
 
+### Testing a repro using `cmd/testscript`
+
 Alternatively, [`cmd/testscript`](https://pkg.go.dev/github.com/rogpeppe/go-internal/cmd/testscript) can be passed a filename argument that contains the reproducer, or the contents passed directly as `stdin`:
 
 ```
@@ -104,3 +106,113 @@ EOD
 ```
 
 Note: the `exec` command is used here because `cmd/testscript` only makes the default [`testscript`](https://pkg.go.dev/github.com/rogpeppe/go-internal/testscript) commands available. `exec cue` runs `cue` from your `PATH`.
+
+### Comparing against golden files
+
+In cases where you need to compare output vs a golden file/content, you can use [`testscript`](https://pkg.go.dev/github.com/rogpeppe/go-internal/testscript)'s `cmp` and friends. For example, given the following repro:
+
+```
+exec cue version
+exec cue export
+cmp stdout stdout.golden
+
+-- cue.mod/module.cue --
+module: "example.com/x"
+-- x.cue --
+package x
+
+#A: {
+        a: string
+        b: *a | string
+}
+
+s: [Name=string]: #A & {
+        a: Name
+}
+
+s: foo: b: "123"
+s: bar: _
+
+foo: [
+        for _, a in s if a.b != _|_ {a},
+]
+-- stdout.golden --
+{
+    "s": {
+        "foo": {
+            "a": "foo",
+            "b": "123"
+        },
+        "bar": {
+            "a": "bar",
+            "b": "bar"
+        }
+    },
+    "foo": [
+        {
+            "a": "foo",
+            "b": "123"
+        },
+        {
+            "a": "bar",
+            "b": "bar"
+        }
+    ]
+}
+```
+
+the output using `cmd/testscript` is:
+
+```
+$ testscript repro.txt
+
+> exec cue version
+[stdout]
+cue version 0.3.0-beta.5 linux/amd64
+> exec cue export
+[stdout]
+{
+    "s": {
+        "foo": {
+            "a": "foo",
+            "b": "123"
+        },
+        "bar": {
+            "a": "bar",
+            "b": "bar"
+        }
+    },
+    "foo": [
+        {
+            "a": "foo",
+            "b": "123"
+        }
+    ]
+}
+> cmp stdout stdout.golden
+[diff -stdout +stdout.golden]
+ {
+     "s": {
+         "foo": {
+             "a": "foo",
+             "b": "123"
+         },
+         "bar": {
+             "a": "bar",
+             "b": "bar"
+         }
+     },
+     "foo": [
+         {
+             "a": "foo",
+             "b": "123"
++        },
++        {
++            "a": "bar",
++            "b": "bar"
+         }
+     ]
+ }
+
+FAIL: /tmp/testscript922374216/repro.txt/script.txt:3: stdout and stdout.golden differ
+```
