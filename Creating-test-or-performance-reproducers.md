@@ -86,3 +86,21 @@ a: conflicting values 41 and 42:
 ```
 
 Someone investigating the problem can then trivially run [`txtar-x`](https://pkg.go.dev/github.com/rogpeppe/go-internal/cmd/txtar-x) to do the reverse, expanding this archive, at which point they will have an identical local setup and should be able to reproduce the problem.
+
+Alternatively, [`cmd/testscript`](https://pkg.go.dev/github.com/rogpeppe/go-internal/cmd/testscript) can be passed a filename argument that contains the reproducer, or the contents passed directly as `stdin`:
+
+```
+$ testscript <<'EOD'
+exec cue def
+
+-- cue.mod/module.cue --
+module: "mod.com"
+-- x.cue --
+package x
+
+a: 41
+a: 42
+EOD
+```
+
+Note: the `exec` command is used here because `cmd/testscript` only makes the default [`testscript`](https://pkg.go.dev/github.com/rogpeppe/go-internal/testscript) commands available. `exec cue` runs `cue` from your `PATH`.
