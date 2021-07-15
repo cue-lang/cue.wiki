@@ -44,6 +44,6 @@ git checkout -b my_config_change origin/meta/config
 
 # Make config changes
 
-git change -a -s -m 'Important configuration changes'
+git codereview change -a -s -m 'Important configuration changes'
 git push origin meta/config:meta/config
 ```
