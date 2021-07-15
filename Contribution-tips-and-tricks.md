@@ -32,3 +32,18 @@ chmod +x .git/hooks/prepare-commit-msg
 ```
 
 (if you already have a `prepare-commit-msg` hook, adapt it accordingly).
+
+### Making GerritHub config changes
+
+Whilst some config changes can be made via the [Gerrit UI](https://review.gerrithub.io/admin/repos/cue-lang/cue), the majority cannot. Changes to Gerrit config files should be submitted for review in the usual way, but pushed for review against the `meta/config` branch. The process for submitting a change against this branch is slightly different to the default branch:
+
+```
+# We assume you have a local clone of the CUE repo
+git fetch origin refs/meta/config:refs/remotes/origin/meta/config
+git checkout -b my_config_change origin/meta/config
+
+# Make config changes
+
+git change -a -s -m 'Important configuration changes'
+git push origin meta/config:meta/config
+```
