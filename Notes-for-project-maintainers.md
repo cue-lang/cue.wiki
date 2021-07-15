@@ -17,3 +17,16 @@ git remote add github https://github.com/cue-lang/cue
 git fetch github
 git push -f github HEAD:master
 ```
+
+### Pull Request workflow
+
+Given that GerritHub is the source of truth, Pull Requests need to be imported into GerritHub to be submitted as part of the usual change workflow. It's generally easier for the contributor to perform a full code in the Pull Request (familiar review-change process), and then have a CUE approver import and submit the Pull Request at the point the Pull Request would otherwise have been merged.
+
+To import a Pull Request:
+
+* Go to https://review.gerrithub.io/plugins/github-plugin/static/pullrequests.html;
+* Choose `cue-lang` as the organisation (first dropdown);
+* Select `cue` as the repository;
+* Uncheck the "all" box in the header row to unselect all Pull Requests;
+* Select the specific Pull Request you want to import;
+* `+2` the CL and submit (on the basis the Pull Request has the review history).
