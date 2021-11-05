@@ -8,7 +8,7 @@ The [Contribution Guide](https://github.com/cue-lang/cue/blob/master/doc/contrib
 You can automate the sign-off step using a [`git` hook](https://git-scm.com/book/en/v2/Customizing-Git-Git-Hooks). Run the following commands in the root of a `git` repository where you want to automatically sign-off each commit:
 
 ```
-cat <<EOD > .git/hooks/prepare-commit-msg
+cat <<'EOD' > .git/hooks/prepare-commit-msg
 #!/bin/sh
 
 NAME=$(git config user.name)
