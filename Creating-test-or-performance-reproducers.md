@@ -216,3 +216,40 @@ cue version 0.3.0-beta.5 linux/amd64
 
 FAIL: /tmp/testscript922374216/repro.txt/script.txt:3: stdout and stdout.golden differ
 ```
+
+### `go.sum` files in `txtar` repros
+
+`go.sum` files make `txtar` repros incredibly unwieldy. There are also unnecessary for the purposes of the repro: (almost) all repros necessarily resolve via the proxy and we are comfortable that is a sufficiently reliable source of code (for repros) so as not to require an independent check via `go.sum`.
+
+`go.sum` files can therefore be ommited from repros, and instead a `go mod tidy` step included as the first command in order to populate the now missing `go.sum` file (following https://github.com/golang/go/issues/40728 it is an error for `go.sum` to not exist if it is required).
+
+```
+go mod tidy
+go run main.go
+
+-- cue.mod/module.cue --
+module: "example.com/x"
+-- go.mod --
+module example.com/x
+
+go 1.16
+
+require cuelang.org/go v0.4.0
+-- main.go --
+package main
+
+import (
+	"fmt"
+
+	"cuelang.org/go/cue"
+	"cuelang.org/go/cue/cuecontext"
+)
+
+func main() {
+	ctx := cuecontext.New()
+	v := ctx.CompileString("x: 5")
+	fmt.Printf("x: %v\n", v.LookupPath(cue.MakePath(cue.Str("x"))))
+}
+-- stdout.golden --
+x: 5
+```
