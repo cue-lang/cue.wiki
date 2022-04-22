@@ -1,6 +1,6 @@
 When you run into an issue with CUE, reducing this down to a simple example helps others who have no context quickly understand where the issue might be. 
 
-But sometimes that's simply not possible: it's too complex to reduce, spread across multiple files, etc. In such cases, providing a means by which someone can easily and precisely reproduce your setup locally on their machine is critical. These details should be included in a [GitHub bug report](https://github.com/cuelang/cue/issues/new/choose). 
+But sometimes that's simply not possible: it's too complex to reduce, spread across multiple files, etc. In such cases, providing a means by which someone can easily and precisely reproduce your setup locally on their machine is critical. These details should be included in a [GitHub bug report](https://github.com/cue-lang/cue/issues/new/choose). 
 
 Here are two ways in which you can provide such steps:
 
