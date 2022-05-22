@@ -64,7 +64,7 @@ a: 42
 Each file in the archive is delineated by `-- filename --` blocks. You can optionally put the commands you ran above the first file in the archive:
 
 ```
-cue def
+exec cue def
 
 -- cue.mod/module.cue --
 module: "mod.com"
