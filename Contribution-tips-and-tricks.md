@@ -45,5 +45,5 @@ git switch -c my_config_change origin/refs/meta/config
 # Make config changes
 
 git codereview change -s -a -m 'Important configuration changes'
-git push origin my_config_change:refs/meta/config
+git codereview mail
 ```
