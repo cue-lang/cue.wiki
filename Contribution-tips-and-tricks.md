@@ -47,3 +47,5 @@ git switch -c my_config_change origin/refs/meta/config
 git codereview change -s -a -m 'Important configuration changes'
 git codereview mail
 ```
+
+When you `git codereview mail`, GerritHub validates the configuration. If it is not valid for whatever reason, it will not accept the change. 
