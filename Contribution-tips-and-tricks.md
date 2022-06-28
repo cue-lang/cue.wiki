@@ -39,12 +39,12 @@ Whilst some config changes can be made via the [Gerrit UI](https://review.gerrit
 
 ```
 # We assume you have a local clone of the CUE repo
-git fetch origin refs/meta/config:refs/remotes/origin/meta/config
-git checkout meta/config
-git reset --hard origin/meta/config
+git fetch origin refs/meta/config:refs/remotes/origin/refs/meta/config
+git checkout refs/meta/config
+git reset --hard origin/refs/meta/config
 
 # Make config changes
 
 git codereview change -s -a -m 'Important configuration changes'
-git push origin my_config_change:meta/config
+git push origin my_config_change:refs/meta/config
 ```
