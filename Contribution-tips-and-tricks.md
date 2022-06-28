@@ -40,8 +40,7 @@ Whilst some config changes can be made via the [Gerrit UI](https://review.gerrit
 ```
 # We assume you have a local clone of the CUE repo
 git fetch origin refs/meta/config:refs/remotes/origin/refs/meta/config
-git checkout refs/meta/config
-git reset --hard origin/refs/meta/config
+git switch -c my_config_change origin/refs/meta/config
 
 # Make config changes
 
