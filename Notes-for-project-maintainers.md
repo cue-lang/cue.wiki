@@ -29,4 +29,9 @@ The [contribution guide](https://github.com/cue-lang/cue/blob/master/doc/contrib
 
 Given that GerritHub is the source of truth, Pull Requests need to be imported into GerritHub to be submitted as part of the usual change workflow. It's generally easier for the contributor to participate in the Pull Request (familiar review-change process), and then have a CUE approver import and submit the Pull Request when it's ready.
 
-To import a Pull Request, install `cueckoo` via `go install github.com/cue-sh/tools/cmd/cueckoo@latest` and run `cueckoo importpr 123`, replacing `123` with the PR number to be imported.
+To import a Pull Request, use `cueckoo importpr` as follows:
+
+```
+go install github.com/cue-sh/tools/cmd/cueckoo@latest
+cueckoo importpr 123 # replacing 123 with the PR number to be imported
+```
