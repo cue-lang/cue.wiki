@@ -23,6 +23,7 @@ Then, send a CL like you usually would - just making sure that you start from `m
 ```
 git switch meta/config
 # Note that git might not add tracking information by default, so we use --track.
+# You can tweak the default to skip the flag, e.g: git config --global branch.autoSetupMerge inherit 
 git switch --track origin/meta/config -c my_config_change
 
 # Make config changes
