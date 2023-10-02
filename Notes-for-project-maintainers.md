@@ -6,12 +6,24 @@ A release is created by creating a semver tag in the [GerritHub repository](http
 
 ### Making GerritHub config changes
 
-Whilst some config changes can be made via the [Gerrit UI](https://review.gerrithub.io/admin/repos/cue-lang/cue), the majority cannot. Changes to Gerrit config files should be submitted for review in the usual way, but pushed for review against the `meta/config` branch. The process for submitting a change against this branch is slightly different to the default branch:
+Whilst some config changes can be made via the [Gerrit UI](https://review.gerrithub.io/admin/repos/cue-lang/cue), the majority cannot. Changes to Gerrit config files should be submitted for review in the usual way, but pushed for review against the `meta/config` branch.
+
+Note that Gerrit exposes this branch as `refs/meta/config` on the remote, so `git fetch` will not fetch it alongside all other branches under `refs/heads/*` by default. The simplest solution to that is to configure your local git repository:
 
 ```
-# We assume you have a local clone of the CUE repo
-git fetch origin refs/meta/config:refs/remotes/origin/refs/meta/config
-git switch -c my_config_change origin/refs/meta/config
+# Fetch all meta branches from the Gerrit "origin" remote as well.
+git config --add remote.origin.fetch '+refs/meta/*:refs/remotes/origin/meta/*'
+# Fetch meta/config and create a tracking local branch for it.
+git fetch origin
+git branch --track meta/config origin/meta/config
+```
+
+Then, send a CL like you usually would - just making sure that you start from `meta/config` rather than `master` or `main`.
+
+```
+git switch meta/config
+# Note that git might not add tracking information by default, so we use --track.
+git switch --track origin/meta/config -c my_config_change
 
 # Make config changes
 
