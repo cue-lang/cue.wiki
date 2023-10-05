@@ -12,7 +12,7 @@ Note that Gerrit exposes this branch as `refs/meta/config` on the remote, so `gi
 
 ```
 # Fetch all meta branches from the Gerrit "origin" remote as well.
-git config --add remote.origin.fetch '+refs/meta/*:refs/remotes/origin/meta/*'
+git config --add remote.origin.fetch '+refs/meta/*:refs/remotes/origin/refs/meta/*'
 # Fetch meta/config and create a tracking local branch for it.
 git fetch origin
 git branch --track meta/config origin/meta/config
