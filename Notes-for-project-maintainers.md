@@ -13,18 +13,15 @@ Note that Gerrit exposes this branch as `refs/meta/config` on the remote, so `gi
 ```
 # Fetch all meta branches from the Gerrit "origin" remote as well.
 git config --add remote.origin.fetch '+refs/meta/*:refs/remotes/origin/refs/meta/*'
-# Fetch meta/config and create a tracking local branch for it.
+# Fetch refs/meta/config for the first time.
 git fetch origin
-git branch --track meta/config origin/meta/config
 ```
 
 Then, send a CL like you usually would - just making sure that you start from `meta/config` rather than `master` or `main`.
 
 ```
-git switch meta/config
-# Note that git might not add tracking information by default, so we use --track.
-# You can tweak the default to skip the flag, e.g: git config --global branch.autoSetupMerge inherit 
-git switch --track origin/meta/config -c my_config_change
+# You can also use a similar command to create a local tracking branch, like with master or main.
+git switch -c my_config_change origin/refs/meta/config
 
 # Make config changes
 
