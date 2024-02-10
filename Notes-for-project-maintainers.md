@@ -4,6 +4,16 @@ Below is a random collection of notes for project maintainers.
 
 A release is created by creating a semver tag in the [GerritHub repository](https://review.gerrithub.io/plugins/gitiles/cue-lang/cue) as a member of the [`CUE Super Admins` group](https://review.gerrithub.io/admin/groups/c5e35e30d67865048d8bfcec9e33cc7492949dd5), such as Chief Cueckoo. This is most simply done via the [Gerrit tag UI](https://review.gerrithub.io/admin/repos/cue-lang/cue,tags). This tag will then replicate to GitHub, at which point the release workflow will be triggered. This workflow is responsible for creating the release assets, Docker images etc. Release notes should then be manually added to the corresponding [GitHub release](https://github.com/cue-lang/cue/releases), using `cueckoo releaselog`.
 
+When tagging a feature release such as `v0.7.0`, the commit in master immediately after should be tagged like `v0.8.0-0.dev`, to ensure that master commits developing the next feature release `v0.8` don't get semver pseudo-versions such as `v0.7.1-timestamp-commit`, which would be considered as a lower version compared to a potential `v0.7.1` bugfix release.
+
+Since our default branch is for feature development, bugfix releases without any new features should typically come from a release branch where we backport fixes to via cherry-pick CLs. To use such a branch, remember that:
+
+* The branch should have the prefix `release-branch.`, such as `release-branch.v0.7`, to trigger CI properly
+* Just like creating tags, creating the branch should be done via the Gerrit UI by a `CUE Super Admin`, starting at a tag like `v0.7.0`
+* Typically, CLs will be backported from master to the release branch via the "Cherry pick" button at the top right of the Gerrit UI
+* Manual cherry-picking can also be done locally via git, for example to resolve conflicts - as long as the Change-Id trailer is deleted and re-generated, to mail a new CL against the release branch
+* When no more bugfix releases will be done, the release branch should be deleted via the Gerrit UI
+
 ### Making GerritHub config changes
 
 Whilst some config changes can be made via the [Gerrit UI](https://review.gerrithub.io/admin/repos/cue-lang/cue), the majority cannot. Changes to Gerrit config files should be submitted for review in the usual way, but pushed for review against the `meta/config` branch.
