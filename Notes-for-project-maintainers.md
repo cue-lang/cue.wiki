@@ -14,6 +14,8 @@ Once `master` is open for development of the next feature release, any further b
 * Manual cherry-picking can also be done locally via git, for example to resolve conflicts - as long as the Change-Id trailer is deleted and re-generated, to mail a new CL against the release branch
 * When no more bugfix releases will be done, the release branch should be deleted via the Gerrit UI
 
+Note that the Goreleaser setup and config are only minimally tested via CI before and after each commit is merged. For any non-trivial changes before a release, consider tagging a version such as `v0.0.0-goreleaser.202211181000` to double check that it still succeeds on a tag release.
+
 ### Making GerritHub config changes
 
 Whilst some config changes can be made via the [Gerrit UI](https://review.gerrithub.io/admin/repos/cue-lang/cue), the majority cannot. Changes to Gerrit config files should be submitted for review in the usual way, but pushed for review against the `meta/config` branch.
