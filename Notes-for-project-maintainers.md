@@ -16,6 +16,8 @@ Once `master` is open for development of the next feature release, any further b
 
 Note that the Goreleaser setup and config are only minimally tested via CI before and after each commit is merged. For any non-trivial changes before a release, consider tagging a version such as `v0.0.0-goreleaser.202211181000` to double check that it still succeeds on a tag release.
 
+Note that Gerrit only exposes git tags which are reachable from exposed git branches for security reasons. If a release is tagged from a release branch, simply deleting the release branch would hide the release's git tag moving forward, breaking users. For that reason, before deleting e.g. `refs/heads/release-branch.v0.7`, a CUE Super Admin should create the branch `refs/attic/release-branch.v0.7`, which is public and ensures reachability is maintained, but is not shown in the `refs/heads/*` branch list.
+
 ### Making GerritHub config changes
 
 Whilst some config changes can be made via the [Gerrit UI](https://review.gerrithub.io/admin/repos/cue-lang/cue), the majority cannot. Changes to Gerrit config files should be submitted for review in the usual way, but pushed for review against the `meta/config` branch.
