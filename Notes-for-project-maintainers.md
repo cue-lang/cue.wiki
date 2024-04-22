@@ -2,7 +2,8 @@ Below is a random collection of notes for project maintainers.
 
 ### Releases
 
-A release is created by creating a semver tag in the [GerritHub repository](https://review.gerrithub.io/plugins/gitiles/cue-lang/cue) as a member of the [`CUE Super Admins` group](https://review.gerrithub.io/admin/groups/c5e35e30d67865048d8bfcec9e33cc7492949dd5), such as Chief Cueckoo. This is most simply done via the [Gerrit tag UI](https://review.gerrithub.io/admin/repos/cue-lang/cue,tags). This tag will then replicate to GitHub, at which point the release workflow will be triggered. This workflow is responsible for creating the release assets, Docker images etc. Release notes should then be manually added to the corresponding [GitHub release](https://github.com/cue-lang/cue/releases), using `cueckoo releaselog`.
+#### Release branches
+
 
 Feature releases such as `v0.7.0` are typically tagged from `master`, which is frozen to prevent new features around the time the first release candidate is out. Once the final release is out, `master` can optionally stay frozen for a few weeks if we already anticipate a follow-up bugfix release like `v0.7.1`. Once development in `master` begins for the next feature release, its following commit should be tagged like `v0.8.0-0.dev`, to ensure that the `master` commits developing the next feature release `v0.8` don't get semver pseudo-versions such as `v0.7.1-timestamp-commit`, which would be considered as a lower version compared to any further `v0.7.x` bugfix releases.
 
@@ -14,9 +15,23 @@ Once `master` is open for development of the next feature release, any further b
 * Manual cherry-picking can also be done locally via git, for example to resolve conflicts - as long as the Change-Id trailer is deleted and re-generated, to mail a new CL against the release branch
 * When no more bugfix releases will be done, the release branch should be deleted via the Gerrit UI
 
+Note that Gerrit only exposes git tags which are reachable from exposed git branches for security reasons. If a release is tagged from a release branch, simply deleting the release branch would hide the release's git tag moving forward, breaking users. For that reason, before deleting e.g. `refs/heads/release-branch.v0.7`, a CUE Super Admin should create the branch `refs/attic/release-branch.v0.7`, which is public and ensures reachability is maintained, but is not shown in the `refs/heads/*` branch list.
+
+#### Doing a release
+
+Steps to do before tagging a release:
+* Update important dependencies like `cuelabs.dev/go/oci/ociregistry` and `golang.org/x/tools/...`
+* Check that updating cuelang.org to the latest master commit does not cause any breakage
+* Update the `internal/version.fallbackVersion` string to the new semver version
+
 Note that the Goreleaser setup and config are only minimally tested via CI before and after each commit is merged. For any non-trivial changes before a release, consider tagging a version such as `v0.0.0-goreleaser.202211181000` to double check that it still succeeds on a tag release.
 
-Note that Gerrit only exposes git tags which are reachable from exposed git branches for security reasons. If a release is tagged from a release branch, simply deleting the release branch would hide the release's git tag moving forward, breaking users. For that reason, before deleting e.g. `refs/heads/release-branch.v0.7`, a CUE Super Admin should create the branch `refs/attic/release-branch.v0.7`, which is public and ensures reachability is maintained, but is not shown in the `refs/heads/*` branch list.
+A release is created by creating a semver tag in the [GerritHub repository](https://review.gerrithub.io/plugins/gitiles/cue-lang/cue) as a member of the [`CUE Super Admins` group](https://review.gerrithub.io/admin/groups/c5e35e30d67865048d8bfcec9e33cc7492949dd5), such as Chief Cueckoo. This is most simply done via the [Gerrit tag UI](https://review.gerrithub.io/admin/repos/cue-lang/cue,tags). This tag will then replicate to GitHub, at which point the release workflow will be triggered. This workflow is responsible for creating the release assets, Docker images etc. Release notes should then be manually added to the corresponding [GitHub release](https://github.com/cue-lang/cue/releases), using `cueckoo releaselog`.
+
+Steps to do after tagging a release:
+* Post on Slack (#general, #announcements) and social media (Bluesky, Twitter)
+* Actually update cuelang.org to use the new semver version for all documentation
+* If necessary, make a new commit and tag it with a `-0.dev` version as described above
 
 ### Making GerritHub config changes
 
