@@ -23,7 +23,6 @@ Steps to do before tagging a release:
   - Update important dependencies like `cuelabs.dev/go/oci/ociregistry` and `golang.org/x/tools/...`
   - Check that updating the `cuelang.org` repo automation to the latest master commit does not cause any breakage
 * Update `./internal/ci/repo.pinnedReleaseGo` to build release binaries with the latest version of Go
-* Update `./internal/version.fallbackVersion` to the new semver version
 
 Note that the Goreleaser setup and config are only minimally tested via CI before and after each commit is merged. For any non-trivial changes before a release, consider tagging a version such as `v0.0.0-goreleaser.202211181000` to double check that it still succeeds on a tag release.
 
@@ -32,7 +31,7 @@ A release is created by creating a semver tag in the [GerritHub repository](http
 Steps to do after tagging a release:
 * Post on Slack (#general, #announcements) and social media (Bluesky, Twitter)
 * If tagging from `master`, actually update cuelang.org to use the new semver version for all documentation
-* If tagging unfreezes `master` for feature work, make a new `master` commit and tag it with a `-0.dev` version as described above
+* If tagging unfreezes `master` for feature work, make a new `master` commit and tag it with a `-0.dev` version as described above, and update `internal/cueversion.LanguageVersion` to the next major version, e.g. `v0.10.0`.
 
 ### Making GerritHub config changes
 
