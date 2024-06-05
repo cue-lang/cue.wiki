@@ -1,0 +1,1 @@
+This wiki provides an extended FAQ for the release notes at https://github.com/cue-lang/cue/releases/tag/v0.9.0. In particular, it focuses on frequently asked questions about the transition to the "new" modules implementation that is now enabled by default.
