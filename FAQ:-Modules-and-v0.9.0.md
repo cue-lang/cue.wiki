@@ -6,7 +6,7 @@ This wiki provides an extended FAQ for the release notes at https://github.com/c
 
 ### What is the Central Registry?
 
-The Central Registry at https://registry.cue.works/ is currently in alpha testing. The Central Registry will be a well known place for schemas for well known services and projects. We will share more details about the Central Registry in the future. For now, we are looking to get early feedback.
+The Central Registry at [registry.cue.works](https://registry.cue.works/) is currently in alpha testing. The Central Registry will be a well known place for schemas for well known services and projects. We will share more details about the Central Registry in the future. For now, we are looking to get early feedback.
 
 ### What do you mean "new" and "old" modules implementations?
 
