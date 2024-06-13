@@ -1,4 +1,4 @@
-This wiki provides an extended FAQ for the release notes at https://github.com/cue-lang/cue/releases/tag/v0.9.0. In particular, this FAQ focuses on questions about the transition to the "new" modules implementation that is now enabled by default.
+This wiki provides an extended FAQ for the release notes at https://github.com/cue-lang/cue/releases/tag/v0.9.0 and subsequent bugfix releases. In particular, this FAQ focuses on questions about the transition to the "new" modules implementation that is now enabled by default.
 
 ### Modules? Where do I get started?
 
@@ -31,9 +31,7 @@ This transition started with [v0.8.0](https://github.com/cue-lang/cue/releases/t
 
 See https://cuelang.org/docs/reference/modules/#cue-mod-file for an explanation of the various fields in a `cue.mod/module.cue` file.
 
-### Why do I need an `@v0` suffix to publish a module?
-
-Canonical [module paths](https://cuelang.org/docs/reference/modules/#module-path) include a major version suffix. Therefore to publish a module, so that it can be consumed as a dependency of another module, a major version suffix is required.
+Note that `cue/load` users can relax this requirement by setting `Config.AcceptLegacyModules` when loading modules.
 
 ### Why do I need to specify a source to publish a module?
 
