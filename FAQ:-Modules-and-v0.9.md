@@ -31,7 +31,9 @@ This transition started with [v0.8.0](https://github.com/cue-lang/cue/releases/t
 
 See https://cuelang.org/docs/reference/modules/#cue-mod-file for an explanation of the various fields in a `cue.mod/module.cue` file.
 
-Note that `cue/load` users can relax this requirement by setting `Config.AcceptLegacyModules` when loading modules.
+### What about my old modules that don't have a `language.version` field?
+
+In some cases, the above suggestion to use `cue mod fix` to migrate the `module.cue` file might not be possible. This might happen, for example, if you are using the CUE Go API and need to interpret older CUE code. There is now an `AcceptLegacyModules` field in the `cue/load.Config` struct that can direct the loader to fix the main module's `module.cue` file automatically without the need to change it on disk. It is also still possible to disable the modules experiment and revert to older modules resolution logic throughout by setting the environment variable `CUE_EXPERIMENT=modules=0`, although this option will be removed in time.
 
 ### Why do I need to specify a source to publish a module?
 
