@@ -24,7 +24,7 @@ Steps to do before tagging a release:
   - Check that updating `go.mod` in `cuelang.org` to the latest master commit does not cause any breakage
 * Check that updating `site.cue` in `cuelang.org` to the commit about to be tagged does not cause any breakage
 * Update `./internal/ci/repo.pinnedReleaseGo` to build release binaries with the latest version of Go
-* If tagging a non-prerelease release, update `cueversion.LanguageVersion` to the version to be tagged
+* If tagging a non-prerelease release, update `cueversion.LanguageVersion` to the next version non-prerelease version that will be tagged
 * Draft the release notes
 
 Note that the Goreleaser setup and config are only minimally tested via CI before and after each commit is merged. For any non-trivial changes before a release, consider tagging a version such as `v0.0.0-goreleaser.202211181000` to double check that it still succeeds on a tag release.
