@@ -21,8 +21,10 @@ Note that Gerrit only exposes git tags which are reachable from exposed git bran
 Steps to do before tagging a release:
 * If tagging from `master`:
   - Update important dependencies like `cuelabs.dev/go/oci/ociregistry` and `golang.org/x/tools/...`
-  - Check that updating the `cuelang.org` repo automation to the latest master commit does not cause any breakage
+  - Check that updating `go.mod` in `cuelang.org` to the latest master commit does not cause any breakage
+* Check that updating `site.cue` in `cuelang.org` to the commit about to be tagged does not cause any breakage
 * Update `./internal/ci/repo.pinnedReleaseGo` to build release binaries with the latest version of Go
+* If tagging a bugfix release, update `cueversion.LanguageVersion` to the version to be tagged
 * Draft the release notes
 
 Note that the Goreleaser setup and config are only minimally tested via CI before and after each commit is merged. For any non-trivial changes before a release, consider tagging a version such as `v0.0.0-goreleaser.202211181000` to double check that it still succeeds on a tag release.
@@ -30,9 +32,11 @@ Note that the Goreleaser setup and config are only minimally tested via CI befor
 A release is created by creating a semver tag in the [GerritHub repository](https://review.gerrithub.io/plugins/gitiles/cue-lang/cue) as a member of the [`CUE Super Admins` group](https://review.gerrithub.io/admin/groups/c5e35e30d67865048d8bfcec9e33cc7492949dd5), such as Chief Cueckoo. This is most simply done via the [Gerrit tag UI](https://review.gerrithub.io/admin/repos/cue-lang/cue,tags). This tag will then replicate to GitHub, at which point the release workflow will be triggered. This workflow is responsible for creating the release assets, Docker images etc. Release notes should then be manually added to the corresponding [GitHub release](https://github.com/cue-lang/cue/releases), using `cueckoo releaselog`.
 
 Steps to do after tagging a release:
-* If tagging unfreezes `master` for feature work, make a new `master` commit and tag it with a `-0.dev` version as described above, and update `internal/cueversion.LanguageVersion` to the next major version, e.g. `v0.10.0`.
+
+* If tagging unfreezes `master` for feature work, make a new `master` commit and tag it with a `-0.dev` version as described above, and update `cueversion.LanguageVersion` to the next minor version, e.g. `v0.10.0`.
 * If tagging from `master`, actually update cuelang.org to use the new semver version for all documentation
 * Update our `services` repo to the latest master commit, to ensure it supports modules published with the version being published
+* Update `site.cue` in `cuelang.org` to use the newly tagged version
 * Edit the GitHub release draft created by Goreleaser with the release notes
 * Post on Slack (#general, #announcements), Discord (#announcements), and social media (Bluesky, Twitter)
 
