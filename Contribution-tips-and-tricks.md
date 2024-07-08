@@ -1,6 +1,6 @@
 ### Automatically signing every commit
 
-The [Contribution Guide](https://github.com/cue-lang/cue/blob/master/doc/contribute.md) explains the role the [Developer Certificate of Origin](https://developercertificate.org/) plays in contributions to the CUE project. It also explains how `git commit -s` can be used to sign-off each commit. But:
+The [Contribution Guide](https://github.com/cue-lang/cue/blob/master/CONTRIBUTING.md) explains the role the [Developer Certificate of Origin](https://developercertificate.org/) plays in contributions to the CUE project. It also explains how `git commit -s` can be used to sign-off each commit. But:
 
 * it's easy to forget the `-s` flag; 
 * it's not always possible/easy to fix up other tools that wrap the `git commit` step. 
