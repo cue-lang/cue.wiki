@@ -46,3 +46,11 @@ As explained by [`cue help environment`](https://cuelang.org/docs/reference/cli/
 ### Where can I find out more about modules commands?
 
 See [`cue help mod`](https://cuelang.org/docs/reference/cli/cue-mod/).
+
+### What about tag injection?
+
+Tag injection remains similar in the new module implementation, with the notable exception of `@if` attributes.
+
+Namely:
+- tags are injected only into packages explicitly mentioned on the command line (or as explicit packages to [cue/load.Instances](https://pkg.go.dev/cuelang.org/go/cue/load#Instances)). This behavior has not changed
+- `@if` attributes only process tags when they are in files inside the main module. In any external module, all tags are considered to be false. This is a change from before, when there was no distinction between the main and external modules.
