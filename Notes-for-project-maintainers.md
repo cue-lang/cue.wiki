@@ -65,13 +65,13 @@ git codereview change -s -a -m 'Important configuration changes'
 git codereview mail
 ```
 
-When you `git codereview mail`, GerritHub validates the configuration. If it is not valid for whatever reason, it will not accept the change. 
+When you `git codereview mail`, GerritHub validates the configuration. If it is not valid for whatever reason, it will not accept the change.
 
 Config changes can be approved by a [member of the `CUE Admins` group](https://review.gerrithub.io/admin/groups/0146b35b1db3969e05d535c9a98a531decc6c2ec) but can only be submitted by a member of the [`CUE Super Admins` group](https://review.gerrithub.io/admin/groups/c5e35e30d67865048d8bfcec9e33cc7492949dd5).
 
 ### GitHub
 
-The [contribution guide](https://github.com/cue-lang/cue/blob/master/doc/contribute.md) describes the workflow for both Gerrit-based and GitHub PR-based contributions. The [GerritHub repository](https://review.gerrithub.io/plugins/gitiles/cue-lang/cue) is the source of truth for the CUE project, and as such GitHub PRs should _not_ be merged. Rather, they must be imported [via the GerritHub UI](https://review.gerrithub.io/plugins/github-plugin/static/pullrequests.html#). 
+The [contribution guide](https://github.com/cue-lang/cue/blob/master/doc/contribute.md) describes the workflow for both Gerrit-based and GitHub PR-based contributions. The [GerritHub repository](https://review.gerrithub.io/plugins/gitiles/cue-lang/cue) is the source of truth for the CUE project, and as such GitHub PRs should _not_ be merged. Rather, they must be imported [via the GerritHub UI](https://review.gerrithub.io/plugins/github-plugin/static/pullrequests.html#).
 
 #### Pull Request workflow
 
@@ -85,6 +85,6 @@ Note that we always try to review PR contributions directly on GitHub first. In 
 To import a Pull Request, use `cueckoo importpr` as follows:
 
 ```
-go install github.com/cue-sh/tools/cmd/cueckoo@latest
+go install github.com/cue-lang/contrib-tools/cmd/cueckoo@latest
 cueckoo importpr 123 # replacing 123 with the PR number to be imported
 ```

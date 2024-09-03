@@ -1,11 +1,11 @@
-This wiki contains some rough notes on how to import an existing GitHub repository to GerritHub. 
+This wiki contains some rough notes on how to import an existing GitHub repository to GerritHub.
 
 To help the explanation that follows, we will use an example:
 
 * the repository we are importing is [`cue-lang/cue`](https://github.com/cue-lang/cue);
 * the bot account (see blow) has a GitHub username of `cueckoo`.
 
-This guide also assumes that you have [`git-codereview`](https://pkg.go.dev/golang.org/x/review/git-codereview) installed and are familiar with using it and Gerrit. 
+This guide also assumes that you have [`git-codereview`](https://pkg.go.dev/golang.org/x/review/git-codereview) installed and are familiar with using it and Gerrit.
 
 ### Gerrit configuration
 
@@ -13,7 +13,7 @@ It is worth thinking well ahead of time how you want to configure Gerrit. This i
 
 * What merge strategy do you want? We use `cherry-pick`.
 * Do you want to limit the creation of branches on GerritHub? We lock down branch creation to a special super-admin bot account on the basis this is a rare occurrence.
-* Do you want to limit the creation of tags on GerritHub? Like branch creation, we lock down tag creation to a special super-admin bot account. Creating a tag almost always creates a release for Go projects, so this should be done with care (ideally we will put some tooling around this where the tag creation requires approval). 
+* Do you want to limit the creation of tags on GerritHub? Like branch creation, we lock down tag creation to a special super-admin bot account. Creating a tag almost always creates a release for Go projects, so this should be done with care (ideally we will put some tooling around this where the tag creation requires approval).
 * What labels do you want for CLs? We have the standard `Code-Review`, and use the `Trybot-Result` to indicate the result of CI runs.
 * Who do you want to be able to view your configuration? We lock down our configuration to admins. In the future, this will allow us to configure webhooks for Gerrit events.
 * What requirements do you want to place on CLs prior to submission? We required a `Code-Review=+2`, no holds (approvers can mark a CL `Hold=+1` to prevent submission), `TryBot-Result=+1`, no `DO NOT SUBMIT` and no `DO NOT REVIEW`.
@@ -22,7 +22,7 @@ It is worth thinking well ahead of time how you want to configure Gerrit. This i
 
 One point that follows from the above in the context of GerritHub. By default, GerritHub replicates `refs/meta/config` to GitHub. This is something of a security problem to our mind because it subverts any access controls you might put on this special ref. We have [raised an issue for discussion](https://bugs.chromium.org/p/gerrit/issues/detail?id=16094), but for now you can request to not have `refs/meta/config` mirrored to GitHub.
 
-You can (and should) create the configuration and group structure you require ahead of time. Trying to do this on-the-fly later will result in pain! 
+You can (and should) create the configuration and group structure you require ahead of time. Trying to do this on-the-fly later will result in pain!
 
 ### Pre import preparation
 
@@ -45,7 +45,7 @@ You can (and should) create the configuration and group structure you require ah
   * Trybot dispatch:
     * [`cue-lang/cue` example](https://github.com/cue-lang/cue/blob/master/internal/ci/github/trybot_dispatch.cue)
     * [`cue-unity/unity` example](https://github.com/cue-unity/unity/blob/main/internal/ci/github/trybot_dispatch.cue)
-* Temporarily drop branch protection. For some reason, the GerritHub repository import wizard cannot run when branch protection rules exist (on the default branch). Disable these just before you perform your import. 
+* Temporarily drop branch protection. For some reason, the GerritHub repository import wizard cannot run when branch protection rules exist (on the default branch). Disable these just before you perform your import.
 
 ### Import repository into GerritHub
 
@@ -53,7 +53,7 @@ You can (and should) create the configuration and group structure you require ah
 
 Use the [GerritHub wizard](https://review.gerrithub.io/plugins/github-plugin/static/repositories.html) to perform the import.
 
-Ensure that the `HEAD` pointer (which defines the default branch) is correct. Continuing as the bot user, visit [the branches page](https://gerrithub.io/admin/repos/cue-lang/cue,branches) for your repository (adjusting the path for your repository). In the `Revision` column for the `HEAD` row, you will see an `EDIT` link which allows you to define the branch name of the default branch. If your GitHub repository default branch name is not `master` then you might run into [this bug](https://bugs.chromium.org/p/gerrit/issues/detail?id=16095). 
+Ensure that the `HEAD` pointer (which defines the default branch) is correct. Continuing as the bot user, visit [the branches page](https://gerrithub.io/admin/repos/cue-lang/cue,branches) for your repository (adjusting the path for your repository). In the `Revision` column for the `HEAD` row, you will see an `EDIT` link which allows you to define the branch name of the default branch. If your GitHub repository default branch name is not `master` then you might run into [this bug](https://bugs.chromium.org/p/gerrit/issues/detail?id=16095).
 
 ### Post import configuration
 
@@ -84,12 +84,12 @@ At this point you will also want to contact GerritHub to request that they:
 
 ### Helping your contributors adapt to the change
 
-The CUE project has pulled together a couple of wikis 
+The CUE project has pulled together a couple of wikis
 
 * [Automatically signing-off each commit](https://github.com/cue-lang/cue/wiki/Contribution-tips-and-tricks#automatically-signing-every-commit).
 * A [cheatsheet on making config changes](https://github.com/cue-lang/cue/wiki/Notes-for-project-maintainers#making-gerrithub-config-changes).
 
-The CUE project uses [`github.com/cue-sh/tools/cmd/cueckoo`](https://github.com/cue-sh/tools/tree/master/cmd/cueckoo) as a CLI convenience tool for:
+The CUE project uses [`github.com/cue-lang/contrib-tools/cmd/cueckoo`](https://github.com/cue-lang/contrib-tools/tree/master/cmd/cueckoo) as a CLI convenience tool for:
 
 * Triggering the trybots for a GerritHub-based repository.
 * Importing Pull Requests from GitHub.
