@@ -10,9 +10,8 @@ Once `master` is open for development of the next feature release, any further b
 
 * The branch should have the prefix `release-branch.`, such as `release-branch.v0.7`, to trigger CI properly
 * Just like creating tags, creating the branch should be done via the Gerrit UI by a `CUE Super Admin`, starting at a tag like `v0.7.0`
-* Typically, CLs will be backported from `master` to the release branch via the "Cherry pick" button at the top right of the Gerrit UI
-* Manual cherry-picking can also be done locally via git, for example to resolve conflicts - as long as the Change-Id trailer is deleted and re-generated, to mail a new CL against the release branch
-* When no more bugfix releases will be done, the release branch should be deleted via the Gerrit UI
+* Typically, CLs will be backported from `master` to the release branch via `git cherry-pick`, or the "Cherry pick" button at the top right of the Gerrit UI, while leaving all trailers in place such as `Change-Id`
+* When no more bugfix releases will be done, the release branch should be moved to `refs/attic` via the Gerrit UI, as described below
 
 Note that Gerrit only exposes git tags which are reachable from exposed git branches for security reasons. If a release is tagged from a release branch, simply deleting the release branch would hide the release's git tag moving forward, breaking users. For that reason, before deleting e.g. `refs/heads/release-branch.v0.7`, a CUE Super Admin should create the branch `refs/attic/release-branch.v0.7`, which is public and ensures reachability is maintained, but is not shown in the `refs/heads/*` branch list.
 
