@@ -32,7 +32,7 @@ A release is created by creating a semver tag in the [GerritHub repository](http
 
 Steps to do after tagging a release:
 
-* If tagging unfreezes `master` for feature work, make a new `master` commit and tag it with a `-0.dev` version as described above, and update `cueversion.LanguageVersion` to the next minor version, e.g. `v0.10.0`.
+* If tagging unfreezes `master` for feature work, make a new `master` commit updating `cueversion.Language` to the next minor version like `v0.10.0`, and tag it with a `-0.dev` version as described above.
 * If tagging from `master`, actually update cuelang.org to use the new semver version for all documentation
 * Update our `services` repo to the latest master commit, to ensure it supports modules published with the version being published
 * Update `site.cue` in `cuelang.org` to use the newly tagged version
