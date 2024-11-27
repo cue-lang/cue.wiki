@@ -32,12 +32,12 @@ You can (and should) create the configuration and group structure you require ah
   * [Authorise GerritHub](https://gerrithub.io/login/%2F) for the bot user, choosing the `Workflow` scope;
   * Set the name of the bot user in GerritHub [via Settings](https://gerrithub.io/settings/).
 * Create `.github/CODEOWNERS` in the GitHub repository with just the bot account listed. This will prevent accidental merges of Pull Requests in the GitHub repository once you have completed the import to GerritHub.
-* Create a [`codereview.cfg`](https://github.com/cue-lang/cue/blob/master/codereview.cfg) file to tell `git-codereview` which Gerrit instance is being used.
 
 ```
 * @cueckoo
 ```
 
+* Create a [`codereview.cfg`](https://github.com/cue-lang/cue/blob/master/codereview.cfg) file to tell `git-codereview` which Gerrit instance is being used.
 * Create trybot and trybot dispatch workflows:
   * Trybot:
     * [`cue-lang/cue` example](https://github.com/cue-lang/cue/blob/master/internal/ci/github/trybot.cue)
