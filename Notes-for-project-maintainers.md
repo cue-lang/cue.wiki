@@ -76,6 +76,8 @@ The [contribution guide](https://github.com/cue-lang/cue/blob/master/doc/contrib
 
 Given that GerritHub is the source of truth, Pull Requests need to be imported into GerritHub to be submitted as part of the usual change workflow. It's generally easier for the contributor to participate in the Pull Request (familiar code review process), and then have a CUE approver import and submit the Pull Request when it's ready.
 
+CI jobs need to be approved on GitHub PRs, much like how they need to be manually triggered by a maintainer for Gerrit CLs. Note that PR jobs have full access to secrets; make sure that you only trigger a PR job once you have reviewed that the changes are not malicious.
+
 Note that we always try to review PR contributions directly on GitHub first. In the case where the contributor doesn't respond after a few weeks, and the adjustments needed aren't major, you can apply them yourself as long as you add yourself as a second author via git commit trailers:
 
     Co-authored-by: Your Name <email@domain.com>
