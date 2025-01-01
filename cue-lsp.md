@@ -2,16 +2,16 @@
 
 Some WIP notes on running or contributing to `cue lsp`.
 
+### Using `cue lsp` 
+
+* [VSCode](https://github.com/cue-lang/vscode-cue)
+* NeoVim (link to follow)
+
 ### Requirements/limitations
 
 * A WorkspaceFolder must be rooted in a directory that exists in the directory
   hierarchy of a valid CUE module. A valid CUE module is rooted at a directory
   that contains a directory named `cue.mod`.
-
-### Using `cue lsp` 
-
-* [VSCode](https://github.com/cue-lang/vscode-cue)
-* NeoVim (link to follow)
 
 ### Contributing
 
