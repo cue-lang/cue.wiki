@@ -8,27 +8,10 @@ Some WIP notes on running or contributing to `cue lsp`.
   hierarchy of a valid CUE module. A valid CUE module is rooted at a directory
   that contains a directory named `cue.mod`.
 
-### Running `cue lsp` - VSCode
+### Using `cue lsp` 
 
-* Use the `Output` window and select the specific `cue lsp` log for log
-  messages. If you need trace-level logging of the LSP, then modify the settings
-  of `vscode-cue` (or the folder or workspace settings) to add flags to specify
-  a logfile location and the level of tracing:
-
-```
-{
-   "cue.languageServerFlags" : [
-      "-logfile=/tmp/cue_lsp.vscode",
-      "-rpc.trace"
-   ]
-}
-```
-
-### Running `cue lsp` - Neovim
-
-* Use `:LspLog` for log messages.
-* Use `jjo/vim-cue` for syntax highlighting. Look to establish a CUE-maintained
-  Vim plugin for this purpose.
+* [VSCode](https://github.com/cue-lang/vscode-cue)
+* NeoVim (link to follow)
 
 ### Contributing
 
