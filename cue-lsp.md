@@ -13,15 +13,17 @@ Some WIP notes on running or contributing to `cue lsp`.
 In this initial implementation of the Language Server Protocol (LSP) for CUE,
 the following requirements, restrictions and limitations apply:
 
-* **Single Workspace Folder**: Only one workspace folder is supported. Opening
-  multiple workspace folders simultaneously is not allowed.
-* **Module Root Requirement**: The workspace folder must correspond directly to
-  the root of a CUE module. A valid CUE module root is a directory that contains
-  a `cue.mod/module.cue` file. Note that whilst officially a CUE module is
-  defined simply by the existence of a `cue.mod` directory, the additional
-  requirement of a `cue.mod/module.cue` file is reasonable given the default
-  behaviour of `cue mod init` has been to create this file for some time. We
-  might lift this requirement in the future.
+1. **Single Workspace Folder**: Only one workspace folder is supported. Opening
+   multiple workspace folders simultaneously is not allowed. This restriction
+   will likely be lifted very quickly, but working with multiple modules in a
+   mono-repo or equivalent is relatively common.
+1. **Module Root Requirement**: Each workspace folder must correspond directly
+   to the root of a CUE module. A valid CUE module root is a directory that
+   contains a `cue.mod/module.cue` file. Note that whilst officially a CUE
+   module is defined simply by the existence of a `cue.mod` directory, the
+   additional requirement of a `cue.mod/module.cue` file is reasonable given the
+   default behaviour of `cue mod init` has been to create this file for some
+   time. We might lift this requirement in the future.
 
 ### Contributing
 
