@@ -2,7 +2,7 @@
 
 Some WIP notes on running or contributing to `cue lsp`.
 
-### Using `cue lsp` 
+### Using `cue lsp`
 
 * [VSCode](https://github.com/cue-lang/vscode-cue)
 * NeoVim (link to follow)
