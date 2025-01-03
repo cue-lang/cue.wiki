@@ -17,9 +17,9 @@ the following requirements, restrictions and limitations apply:
    support the concept of [Workspace
    Folders](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#workspace_workspaceFolders).
 1. **Single Workspace Folder**: Only one workspace folder is supported. Opening
-   multiple workspace folders simultaneously is not allowed. This restriction
-   will likely be lifted very quickly, but working with multiple modules in a
-   mono-repo or equivalent is relatively common.
+   multiple workspace folders simultaneously is not allowed. Support for
+   multiple workspace folders is tracked in
+   https://github.com/cue-lang/cue/issues/3647.
 1. **Module Root Requirement**: Each workspace folder must correspond directly
    to the root of a CUE module. A valid CUE module root is a directory that
    contains a `cue.mod/module.cue` file. Note that whilst officially a CUE
