@@ -7,11 +7,21 @@ Some WIP notes on running or contributing to `cue lsp`.
 * [VSCode](https://github.com/cue-lang/vscode-cue)
 * NeoVim (link to follow)
 
-### Requirements/limitations
+### Requirements, restrictions and limitations
 
-* A WorkspaceFolder must be rooted in a directory that exists in the directory
-  hierarchy of a valid CUE module. A valid CUE module is rooted at a directory
-  that contains a directory named `cue.mod`.
+
+In this initial implementation of the Language Server Protocol (LSP) for CUE,
+the following requirements, restrictions and limitations apply:
+
+* **Single Workspace Folder**: Only one workspace folder is supported. Opening
+  multiple workspace folders simultaneously is not allowed.
+* **Module Root Requirement**: The workspace folder must correspond directly to
+  the root of a CUE module. A valid CUE module root is a directory that contains
+  a `cue.mod/module.cue` file. Note that whilst officially a CUE module is
+  defined simply by the existence of a `cue.mod` directory, the additional
+  requirement of a `cue.mod/module.cue` file is reasonable given the default
+  behaviour of `cue mod init` has been to create this file for some time. We
+  might lift this requirement in the future.
 
 ### Contributing
 
