@@ -13,6 +13,9 @@ Some WIP notes on running or contributing to `cue lsp`.
 In this initial implementation of the Language Server Protocol (LSP) for CUE,
 the following requirements, restrictions and limitations apply:
 
+1. **Workspace folder support**: LSP clients that speak to `cue lsp` must
+   support the concept of [Workspace
+   Folders](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#workspace_workspaceFolders).
 1. **Single Workspace Folder**: Only one workspace folder is supported. Opening
    multiple workspace folders simultaneously is not allowed. This restriction
    will likely be lifted very quickly, but working with multiple modules in a
@@ -44,6 +47,16 @@ go test -print_logs -run TestFormatFile/default
   that are spying on output in the RPC trace to detect certain events having
   happened.
 
+### Workspace folders, views etc
+
+WIP notes for contributing.
+
+* For now 'cue lsp' does not support the notion of a [zero-config
+  workspaces](https://github.com/golang/go/issues/57979) like gopls. That will
+  follow later. Correspondingly, we only create a single view per workspace
+  folder, and the workspace folder "owns" that view. CUE is simple (for now) in
+  not supporting things like directory replace directives, which makes this a
+  reasonable decision (for now).
 
 ### VSCode vs LSP vs `cue lsp` nomenclature
 
@@ -92,8 +105,3 @@ supplemented by ChatGPT, so not all errors are ours.
   `Views`, which are the equivalent of build/evaluation configurations enclosed
   by a `WorkspaceFolder`'s. A `Snapshot` represents the current state for a
   given `View`.
-
-### LSP Client Requirements/Restrictions
-
-* LSP clients that speak to `cue lsp` must support the concept of
-  WorkspaceFolder. For now, we only support a single WorkspaceFolder.
