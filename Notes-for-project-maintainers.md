@@ -20,8 +20,6 @@ Note that Gerrit only exposes git tags which are reachable from exposed git bran
 Steps to do before tagging a release:
 * If tagging from `master`:
   - Update important dependencies like `cuelabs.dev/go/oci/ociregistry` and `golang.org/x/tools/...`
-  - Check that updating `go.mod` in `cuelang.org` to the latest master commit does not cause any breakage
-* Check that updating `site.cue` in `cuelang.org` to the commit about to be tagged does not cause any breakage
 * Update `./internal/ci/repo.pinnedReleaseGo` to build release binaries with the latest version of Go
 * If tagging a bugfix release, update `cueversion.LanguageVersion` to the version to be tagged
 * Draft the release notes
