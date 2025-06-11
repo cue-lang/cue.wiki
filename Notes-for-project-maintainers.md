@@ -33,6 +33,7 @@ Steps to do after tagging a release:
 * If tagging unfreezes `master` for feature work, make a new `master` commit updating `cueversion.Language` to the next minor version like `v0.10.0`, and tag it with a `-0.dev` version as described above.
 * If tagging from `master`, actually update cuelang.org to use the new semver version for all documentation
 * Update our `services` repo to the latest master commit, to ensure it supports modules published with the version being published. Note that the cue repo's E2E tests will break briefly before the registry is updated according to the `LanguageVersion` change above.
+* Update [`libcue`](https://github.com/cue-lang/libcue) to use `@latest` as required. 
 * Update `site.cue` in `cuelang.org` to use the newly tagged version
 * Edit the GitHub release draft created by Goreleaser with the release notes and `cueckoo releaselog`
 * Post on Slack (#general, #announcements), Discord (#announcements), and social media (Bluesky, Twitter)
