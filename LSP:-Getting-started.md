@@ -1,5 +1,59 @@
 CUE has an LSP server built-in. LSP servers are used to provide language-specific support for editors.
 
+## Editor configuration
+
+Guidance for every possible editor is beyond our means. In general, you need to:
+1. Install the `cue` binary and make sure it's available on your `PATH`. v0.15.0-alpha.1 is the earliest version of CUE that has LSP support.
+1. Tell your editor that the CUE language server should be started by running `cue lsp serve`
+
+### VSCode
+
+Our CUE extension is [available on the marketplace](https://marketplace.visualstudio.com/items?itemName=cuelangorg.vscode-cue). If `cue` is installed on your machine, the extension should find it and enable LSP support automatically if possible.
+
+### Intellij
+
+Our CUE plugin is [available on the marketplace](https://plugins.jetbrains.com/plugin/16126-cue). LSP support is not yet available for this extension (work in progress), but the LSP4IJ plugin can be used, for example.
+
+### Emacs
+
+The `lsp-mode` package works with CUE's LSP. Something like this should work:
+```elisp
+(use-package lsp-mode
+  :init
+  :commands (lsp lsp-deferred)
+  (with-eval-after-load 'lsp-mode
+	(add-to-list 'lsp-language-id-configuration '(cue-mode . "cue"))
+	(lsp-register-client (make-lsp-client
+                      :new-connection (lsp-stdio-connection (list "cue" "lsp" "serve"))
+                      :activation-fn (lsp-activate-on "cue")
+                      :server-id 'cuelsp))
+  )
+  :hook ((cue-mode . lsp-deferred))
+)
+
+(use-package cue-mode)
+```
+
+### Helix
+
+```toml
+[language-server.cuelsp]
+command = "cue"
+args = ["lsp", "serve"]
+
+[[language]]
+name = "cue"
+language-servers = [ "cuelsp" ]
+file-types = ["cue"]
+auto-format = true
+comment-token = "//"
+indent = { tab-width = 3, unit = "\t" }
+```
+
+### Advanced
+
+The foundation of CUE's LSP server is based on Go's `gopls` LSP server. As such, it supports the same `remote` mode of operation. This means you can configure it to listen on a socket (e.g. `cue lsp serve -listen='unix;/run/user/1000/cuelsp/cuelsp'`) and then configure your editor to connect to that socket (e.g. `cue lsp -remote='unix;/run/user/1000/cuelsp/cuelsp'`)
+
 ## Supported features
 
 As of CUE v0.15.0-alpha.1, the CUE LSP server supports:
@@ -92,57 +146,3 @@ n: 1
 ### CUE files within modules only
 
 As of v0.15.0-alpha.1, the LSP server will currently only support CUE files within modules, and that have a `package` declaration.
-
-## Editor configuration
-
-Guidance for every possible editor is beyond our means. In general, you need to:
-1. Install `cue`
-1. Tell your editor that the CUE language server should be started by running `cue lsp serve`
-
-### VSCode
-
-Our CUE extension is [available on the marketplace](https://marketplace.visualstudio.com/items?itemName=cuelangorg.vscode-cue). If `cue` is installed on your machine, the extension should find it and enable LSP support automatically if possible.
-
-### Intellij
-
-Our CUE plugin is [available on the marketplace](https://plugins.jetbrains.com/plugin/16126-cue). LSP support is not yet available for this extension (work in progress), but the LSP4IJ plugin can be used, for example.
-
-### Emacs
-
-The `lsp-mode` package works with CUE's LSP. Something like this should work:
-```elisp
-(use-package lsp-mode
-  :init
-  :commands (lsp lsp-deferred)
-  (with-eval-after-load 'lsp-mode
-	(add-to-list 'lsp-language-id-configuration '(cue-mode . "cue"))
-	(lsp-register-client (make-lsp-client
-                      :new-connection (lsp-stdio-connection (list "cue" "lsp" "serve"))
-                      :activation-fn (lsp-activate-on "cue")
-                      :server-id 'cuelsp))
-  )
-  :hook ((cue-mode . lsp-deferred))
-)
-
-(use-package cue-mode)
-```
-
-### Helix
-
-```toml
-[language-server.cuelsp]
-command = "cue"
-args = ["lsp", "serve"]
-
-[[language]]
-name = "cue"
-language-servers = [ "cuelsp" ]
-file-types = ["cue"]
-auto-format = true
-comment-token = "//"
-indent = { tab-width = 3, unit = "\t" }
-```
-
-### Advanced
-
-The foundation of CUE's LSP server is based on Go's `gopls` LSP server. As such, it supports the same `remote` mode of operation. This means you can configure it to listen on a socket (e.g. `cue lsp serve -listen='unix;/run/user/1000/cuelsp/cuelsp'`) and then configure your editor to connect to that socket (e.g. `cue lsp -remote='unix;/run/user/1000/cuelsp/cuelsp'`)
