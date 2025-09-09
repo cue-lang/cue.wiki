@@ -16,7 +16,7 @@ Our CUE plugin is [available on the marketplace](https://plugins.jetbrains.com/p
 
 ### Emacs
 
-The `lsp-mode` package works with CUE's LSP. Something like this should work:
+The `lsp-mode` package works with CUE's LSP server. Something like this should work:
 ```elisp
 (use-package lsp-mode
   :init
