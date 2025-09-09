@@ -51,6 +51,42 @@ auto-format = true
 comment-token = "//"
 indent = { tab-width = 3, unit = "\t" }
 ```
+### Neovim
+
+Tested with Neovim v0.11.x. Install [`nvim-lspconfig`](https://github.com/neovim/nvim-lspconfig) via :
+
+```
+git clone https://github.com/neovim/nvim-lspconfig ~/.config/nvim/pack/nvim/start/nvim-lspconfig
+```
+
+or via a 3rd-party plugin manager. 
+
+Then use something like this minimal `~/.config/nvim/init.lua`:
+
+```lua
+vim.cmd([[syntax on]])
+vim.cmd([[filetype plugin indent on]])
+
+-- Enable the CUE LSP
+vim.lsp.enable("cue")
+
+-- Go-to-definition on Ctrl-]
+vim.keymap.set("n", "<C-]>", vim.lsp.buf.definition, { desc = "LSP Definition" })
+
+-- Hover on Ctrl-h
+vim.keymap.set("n", "<C-h>", vim.lsp.buf.hover, { desc = "LSP Hover" })
+
+-- Optional: set trace level logging (logs at ~/.local/state/nvim/lsp.log)
+vim.lsp.set_log_level('trace')
+
+-- Optional: format on save
+vim.api.nvim_create_autocmd("BufWritePre", {
+  pattern = "*.cue",
+  callback = function()
+    vim.lsp.buf.format({ async = false })
+  end,
+})
+```
 
 ### vim-lsp
 
