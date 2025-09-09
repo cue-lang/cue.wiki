@@ -52,6 +52,20 @@ comment-token = "//"
 indent = { tab-width = 3, unit = "\t" }
 ```
 
+### vim-lsp
+
+Add to your `~/.vim/after/plugin/vim-lsp.vim`
+
+```
+if executable('cue')
+    au User lsp_setup call lsp#register_server({
+        \ 'name': 'cue lsp',
+        \ 'cmd': {server_info->['cue', 'lsp', 'serve']},
+        \ 'allowlist': ['cue'],
+        \ })
+endif
+```
+
 ### Nova
 
 A community-supported extension [is available](https://extensions.panic.com/extensions/net.mxey/net.mxey.CUE/)
