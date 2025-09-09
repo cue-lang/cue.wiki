@@ -83,7 +83,7 @@ As of CUE v0.15.0-alpha.1, the CUE LSP server supports:
     data: #Schema
     data: age: 0
     ```
-    If you place your cursor on the `age` in the last line, and goto-definition, then you will be taken to the definition of `age` within the `#Schema` struct.
+    If you place your cursor on the `age` field in the last line, and goto-definition, then you will be taken to the definition of `age` within the `#Schema` struct.
 
 1. Completion. Completions are provided both for field names and for values.
 
