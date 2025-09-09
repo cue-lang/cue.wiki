@@ -1,10 +1,12 @@
 CUE has an LSP server built-in. LSP servers are used to provide language-specific support for editors.
 
+The earliest version of CUE that has LSP support is v0.15.0-alpha.1.
+
 ## Editor configuration
 
 Guidance for every possible editor is beyond our means. In general, you need to:
 1. Install the `cue` binary and make sure it's available on your `PATH`. v0.15.0-alpha.1 is the earliest version of CUE that has LSP support.
-1. Tell your editor that the CUE language server should be started by running `cue lsp serve`
+1. Your editor should be configured to use the command `cue lsp serve` to start CUE's LSP server.
 
 ### VSCode
 
