@@ -56,7 +56,7 @@ indent = { tab-width = 3, unit = "\t" }
 
 Add to your `~/.vim/after/plugin/vim-lsp.vim`
 
-```
+```vim
 if executable('cue')
     au User lsp_setup call lsp#register_server({
         \ 'name': 'cue lsp',
