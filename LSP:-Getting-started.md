@@ -114,7 +114,8 @@ The foundation of CUE's LSP server is based on Go's `gopls` LSP server. As such,
 
 As of CUE v0.15.0-alpha.1, the CUE LSP server supports:
 
-1. Goto-definition. There are two modes for this. Firstly, from a value, goto-definition will take you to all the places where that value is defined. For example:
+### Goto-definition
+There are two modes for this. Firstly, from a value, goto-definition will take you to all the places where that value is defined. For example:
 
     ```cue
     num: int
@@ -135,7 +136,8 @@ As of CUE v0.15.0-alpha.1, the CUE LSP server supports:
     ```
     If you place your cursor on the `age` field in the last line, and goto-definition, then you will be taken to the definition of `age` within the `#Schema` struct.
 
-1. Completion. Completions are provided both for field names and for values.
+### Completion
+Completions are provided both for field names and for values.
 
     ```cue
     num: int
@@ -155,7 +157,8 @@ As of CUE v0.15.0-alpha.1, the CUE LSP server supports:
     ```
     As you type the `a` on the last line, `age:` will be suggested as a field name.
 
-1. Hover. Hover is used to display relevant documentation in your editor as you "hover over" (or similar) a value. This works exactly the same way as Goto-definition; it works for field values:
+### Hover
+Hover is used to display relevant documentation in your editor as you "hover over" (or similar) a value. This works exactly the same way as Goto-definition; it works for field values:
 
     ```cue
     // num must be an int
@@ -180,7 +183,8 @@ As of CUE v0.15.0-alpha.1, the CUE LSP server supports:
     ```
     Hovering over `age` on the last line will show the docs for the `age` field within `#Schema`.
 
-1. Formatting. The CUE LSP server can format entire files. This means you can configure your editor to "format on save" if you wish to.
+### Formatting
+The CUE LSP server can format entire files. This means you can configure your editor to "format on save" if you wish to.
 
 ## Limitations
 
