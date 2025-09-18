@@ -10,7 +10,7 @@ Guidance for every possible editor is beyond our means. In general, you need to:
 
 ### VSCode
 
-Our CUE extension is [available on the marketplace](https://marketplace.visualstudio.com/items?itemName=cuelangorg.vscode-cue). If `cue` is installed on your machine, the extension should find it and enable LSP support automatically if possible.
+Our CUE extension is available on the [VSCode Marketplace](https://marketplace.visualstudio.com/items?itemName=cuelangorg.vscode-cue) and [OpenVSX](https://open-vsx.org/extension/cuelangorg/vscode-cue). If `cue` is installed on your machine, the extension should find it and enable LSP support automatically.
 
 ### Intellij
 
