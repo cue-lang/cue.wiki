@@ -21,8 +21,8 @@ Our CUE plugin is [available on the marketplace](https://plugins.jetbrains.com/p
 The `lsp-mode` package works with CUE's LSP server. Something like this should work:
 ```elisp
 (use-package lsp-mode
-  :init
   :commands (lsp lsp-deferred)
+  :init
   (with-eval-after-load 'lsp-mode
 	(add-to-list 'lsp-language-id-configuration '(cue-mode . "cue"))
 	(lsp-register-client (make-lsp-client
