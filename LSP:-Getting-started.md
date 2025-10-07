@@ -1,24 +1,24 @@
-CUE has an LSP server built-in. LSP servers are used to provide language-specific support for editors.
+The `cue` command has a built-in language server that clients can access using LSP - the Language Server Protocol. Language servers provide language-specific support for editors.
 
-The earliest version of CUE that has LSP support is v0.15.0-alpha.1.
+The earliest version of CUE that has a language server is v0.15.0-alpha.1.
 
 ## Editor configuration
 
 Guidance for every possible editor is beyond our means. In general, you need to:
-1. Install the `cue` binary and make sure it's available on your `PATH`. v0.15.0-alpha.1 is the earliest version of CUE that has LSP support.
-1. Your editor should be configured to use the command `cue lsp serve` to start CUE's LSP server.
+1. Install the `cue` binary and make sure it's available on your `PATH`. v0.15.0-alpha.1 is the earliest version of CUE that has a language server.
+1. Your editor should be configured to use the command `cue lsp serve` to start the language server.
 
 ### VSCode
 
-Our CUE extension is available on the [VSCode Marketplace](https://marketplace.visualstudio.com/items?itemName=cuelangorg.vscode-cue) and [OpenVSX](https://open-vsx.org/extension/cuelangorg/vscode-cue). If `cue` is installed on your machine, the extension should find it and enable LSP support automatically.
+The official CUE extension is available on the [VSCode Marketplace](https://marketplace.visualstudio.com/items?itemName=cuelangorg.vscode-cue) and [OpenVSX](https://open-vsx.org/extension/cuelangorg/vscode-cue). If `cue` is installed on your machine, the extension should find it and enable the language server automatically.
 
 ### Intellij
 
-Our CUE plugin is [available on the marketplace](https://plugins.jetbrains.com/plugin/16126-cue). LSP support is not yet available for this extension (work in progress), but the LSP4IJ plugin can be used, for example.
+Our CUE plugin is [available on the marketplace](https://plugins.jetbrains.com/plugin/16126-cue). Language server support is not yet available for this extension (work in progress), but the LSP4IJ plugin can be used, for example.
 
 ### Emacs
 
-The `lsp-mode` package works with CUE's LSP server. Something like this should work:
+The `lsp-mode` package works with CUE's language server. Something like this should work:
 ```elisp
 (use-package lsp-mode
   :commands (lsp lsp-deferred)
@@ -67,7 +67,7 @@ Then use something like this minimal `~/.config/nvim/init.lua`:
 vim.cmd([[syntax on]])
 vim.cmd([[filetype plugin indent on]])
 
--- Enable the CUE LSP
+-- Enable the CUE language server
 vim.lsp.enable("cue")
 
 -- Go-to-definition on Ctrl-]
@@ -108,11 +108,11 @@ A community-supported extension [is available](https://extensions.panic.com/exte
 
 ### Advanced
 
-The foundation of CUE's LSP server is based on Go's `gopls` LSP server. As such, it supports the same `remote` mode of operation. This means you can configure it to listen on a socket (e.g. `cue lsp serve -listen='unix;/run/user/1000/cuelsp/cuelsp'`) and then configure your editor to connect to that socket (e.g. `cue lsp -remote='unix;/run/user/1000/cuelsp/cuelsp'`)
+The foundation of CUE's language server is based on Go's `gopls` LSP server. As such, it supports the same `remote` mode of operation. This means you can configure it to listen on a socket (e.g. `cue lsp serve -listen='unix;/run/user/1000/cuelsp/cuelsp'`) and then configure your editor to connect to that socket (e.g. `cue lsp -remote='unix;/run/user/1000/cuelsp/cuelsp'`)
 
 ## Supported features
 
-As of CUE v0.15.0-alpha.1, the CUE LSP server supports:
+As of CUE v0.15.0-alpha.1, the CUE language server supports:
 
 ### Goto-definition
 There are two modes for this. Firstly, from a value, goto-definition will take you to all the places where that value is defined. For example:
@@ -184,19 +184,19 @@ Hover is used to display relevant documentation in your editor as you "hover ove
     Hovering over `age` on the last line will show the docs for the `age` field within `#Schema`.
 
 ### Formatting
-The CUE LSP server can format entire files. This means you can configure your editor to "format on save" if you wish to.
+The CUE language server can format entire files. This means you can configure your editor to "format on save" if you wish to.
 
 ## Limitations
 
 ### Static and partial evaluation only
 
-The LSP server does not currently attempt to fully evaluate CUE; this could take a long time, and/or require additional configuration. Instead, it performs a "static analysis": analysing your code without running it. This is very similar to how type-checking is implemented in many "statically typed" languages. Although a simple unification of struct fields is performed, and attempts are made to resolve references, there is no evaluation of expressions in general. Field names are not tested against patterns, and dynamic fields are not evaluated.
+The language server does not currently attempt to fully evaluate CUE; this could take a long time, and/or require additional configuration. Instead, it performs a "static analysis": analysing your code without running it. This is very similar to how type-checking is implemented in many "statically typed" languages. Although a simple unification of struct fields is performed, and attempts are made to resolve references, there is no evaluation of expressions in general. Field names are not tested against patterns, and dynamic fields are not evaluated.
 
 Dynamic indexing with a constant will work. For example:
 ```cue
 [8, {a: "hi"}, {a: true}][1].a
 ```
-If you goto-definition from the final `a`, then that will jump to the `a: "hi"` field because the constant index `[1]` is understood. But if this constant index is made into a dynamic expression then the LSP server will not attempt to evaluate that expression. For example:
+If you goto-definition from the final `a`, then that will jump to the `a: "hi"` field because the constant index `[1]` is understood. But if this constant index is made into a dynamic expression then the language server will not attempt to evaluate that expression. For example:
 
 ```cue
 n: 1
@@ -205,4 +205,4 @@ n: 1
 
 ### CUE files within modules only
 
-As of v0.15.0-alpha.1, the LSP server will currently only support CUE files within modules, and that have a `package` declaration.
+As of v0.15.0-alpha.1, the language server will currently only support CUE files within modules, and that have a `package` declaration.
