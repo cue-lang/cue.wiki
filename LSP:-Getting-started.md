@@ -183,6 +183,12 @@ Hover is used to display relevant documentation in your editor as you "hover ove
     ```
     Hovering over `age` on the last line will show the docs for the `age` field within `#Schema`.
 
+### Find-references
+Find-references is the opposite of Goto-definition. It first resolves the current symbol to its definition, and then searches for all usages of that symbol within the current module (or file if there is no module).
+
+### Rename
+Rename makes use of Find-references: it renames all the results of Find-references.
+
 ### Formatting
 The CUE language server can format entire files. This means you can configure your editor to "format on save" if you wish to.
 
@@ -202,7 +208,3 @@ If you goto-definition from the final `a`, then that will jump to the `a: "hi"` 
 n: 1
 [8, {a: "hi"}, {a: true}][n*1].a
 ```
-
-### CUE files within modules only
-
-As of v0.15.0-alpha.1, the language server will currently only support CUE files within modules, and that have a `package` declaration.
