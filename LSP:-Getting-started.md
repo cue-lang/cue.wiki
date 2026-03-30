@@ -6,7 +6,8 @@ The earliest version of CUE that has a language server is v0.15.0-alpha.1.
 
 Guidance for every possible editor is beyond our means. In general, you need to:
 1. Install the `cue` binary and make sure it's available on your `PATH`. v0.15.0-alpha.1 is the earliest version of CUE that has a language server.
-1. Your editor should be configured to use the command `cue lsp serve` to start the language server.
+1. Your editor should be configured to use the command `cue lsp serve` to start the language server for `.cue` files.
+1. Optionally, you can also configure your editor to use the CUE LSP for `.json` and `.yaml` files. This will mean that when you use the [`@embed` attribute](https://cuelang.org/docs/reference/command/cue-help-embed/) the CUE LSP will provide most of the normal LSP features as if the embedded file is an imported `.cue` file.
 
 ### VSCode
 
