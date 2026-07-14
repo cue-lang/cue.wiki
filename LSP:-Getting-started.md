@@ -113,85 +113,135 @@ The foundation of CUE's language server is based on Go's `gopls` LSP server. As 
 
 ## Supported features
 
-As of CUE v0.15.0-alpha.1, the CUE language server supports:
+The language server understands CUE [modules](https://cuelang.org/docs/reference/modules/) and packages: files belonging to the same package are analyzed together, so the features below work across all the files of a package, and across imports of other packages. Multiple workspace folders are supported, and modules are discovered anywhere within them. Files that cannot be placed in any package - for example because they have no package declaration, or no `cue.mod/module.cue` file can be found in any ancestor directory - are treated as "standalone" files, and the same features are provided on a single-file basis.
+
+As of CUE v0.17.0, the CUE language server supports:
+
+### Diagnostics
+
+Errors are reported as you type; there is no need to save the file first. To avoid flickering messages while you're in the middle of typing, new diagnostics are published only after a short period of quiet. The errors reported are those found when loading and parsing files: syntax errors, and errors in the use of `@embed` attributes (for example, a malformed attribute, or an embedded file that cannot be loaded).
+
+Note that because the language server does not perform full evaluation (see [Limitations](#limitations) below), it does not report the errors that `cue vet` or `cue export` would find, such as conflicting values or failed constraints.
 
 ### Goto-definition
+
 There are two modes for this. Firstly, from a value, goto-definition will take you to all the places where that value is defined. For example:
 
-    ```cue
-    num: int
-    num: > 6
-    num: 17
-    out: 3 + num
-    ```
-    If you place your cursor on the `num` in the last line, and goto-definition, then you will be shown all 3 definitions of `num` on the previous lines.
-    The other mode is to place your cursor on a field name itself:
+```cue
+num: int
+num: > 6
+num: 17
+out: 3 + num
+```
 
-    ```cue
-    #Schema {
-      name!: string
-      age!: int
-    }
-    data: #Schema
-    data: age: 0
-    ```
-    If you place your cursor on the `age` field in the last line, and goto-definition, then you will be taken to the definition of `age` within the `#Schema` struct.
+If you place your cursor on the `num` in the last line, and goto-definition, then you will be shown all 3 definitions of `num` on the previous lines.
+
+The other mode is to place your cursor on a field name itself:
+
+```cue
+#Schema: {
+	name!: string
+	age!:  int
+}
+data: #Schema
+data: age: 0
+```
+
+If you place your cursor on the `age` field in the last line, and goto-definition, then you will be taken to the definition of `age` within the `#Schema` struct.
+
+Goto-definition works across the files of a package, across packages within the same module, and into packages imported from other modules, including dependencies fetched from a registry.
 
 ### Completion
+
 Completions are provided both for field names and for values.
 
-    ```cue
-    num: int
-    num: > 6
-    num: 17
-    out: 3 + n
-    ```
-    As you type the `n` on the last line, `num` will be suggested.
+```cue
+num: int
+num: > 6
+num: 17
+out: 3 + n
+```
 
-    ```cue
-    #Schema {
-      name!: string
-      age!: int
-    }
-    data: #Schema
-    data: a
-    ```
-    As you type the `a` on the last line, `age:` will be suggested as a field name.
+As you type the `n` on the last line, `num` will be suggested.
+
+```cue
+#Schema: {
+	name!: string
+	age!:  int
+}
+data: #Schema
+data: a
+```
+
+As you type the `a` on the last line, `age:` will be suggested as a field name.
+
+Typing a `.` after an expression triggers completion of the selectors that are valid at that point, for example the fields of the struct you are indexing into, or the contents of an imported package. Field names that are not valid CUE identifiers are automatically quoted.
 
 ### Hover
+
 Hover is used to display relevant documentation in your editor as you "hover over" (or similar) a value. This works exactly the same way as Goto-definition; it works for field values:
 
-    ```cue
-    // num must be an int
-    num: int
-    // num must be greater than six
-    num: > 6
-    num: 17
-    out: 3 + num
-    ```
-    Hovering over `num` on the last line will show the docs from lines 1 and 3.
-    It also works for fields:
+```cue
+// num must be an int
+num: int
+// num must be greater than six
+num: > 6
+num: 17
+out: 3 + num
+```
 
-    ```cue
-    #Schema {
-      // The name of the thing
-      name!: string
-      // The age of the thing
-      age!: int
-    }
-    data: #Schema
-    data: age: 0
-    ```
-    Hovering over `age` on the last line will show the docs for the `age` field within `#Schema`.
+Hovering over `num` on the last line will show the docs from lines 1 and 3.
+
+It also works for fields:
+
+```cue
+#Schema: {
+	// The name of the thing
+	name!: string
+	// The age of the thing
+	age!: int
+}
+data: #Schema
+data: age: 0
+```
+
+Hovering over `age` on the last line will show the docs for the `age` field within `#Schema`.
+
+In CUE, documentation for a single field can come from several files (and indeed several packages). To make it clear where each piece of documentation comes from, each section of docs is followed by a link to the file and line where that comment is written.
 
 ### Find-references
+
 Find-references is the opposite of Goto-definition. It first resolves the current symbol to its definition, and then searches for all usages of that symbol within the current module (or file if there is no module).
 
 ### Rename
-Rename makes use of Find-references: it renames all the results of Find-references.
+
+Rename makes use of Find-references: it renames all the results of Find-references. The language server also supports "prepare rename", so editors that use it can highlight the symbol being renamed and pre-fill its current name before you type the new one.
 
 ### Formatting
-The CUE language server can format entire files. This means you can configure your editor to "format on save" if you wish to.
+
+The CUE language server can format entire files. This means you can configure your editor to "format on save" if you wish to. A file that contains syntax errors cannot be formatted; fix the reported syntax errors first. Formatting of a sub-range of a file is not currently supported.
+
+### Document symbols
+
+The language server reports the hierarchical outline of every file: each field, nested to match the structure of the file. Editors use this to provide outline views, breadcrumbs, and "jump to symbol in file" functionality.
+
+### Code actions
+
+The following code actions are available:
+
+- **Add surrounding struct braces**: converts a field on the "shorthand" one-line form into an explicit struct. With the cursor around `b`, `a: b: c` becomes:
+  ```cue
+  a: {
+  	b: c
+  }
+  ```
+- **Remove surrounding struct braces**: the inverse of the above, collapsing a struct with a single field back into the one-line form.
+- **Toggle surrounding struct braces**: applies whichever of the two actions above is possible at the cursor. This exists so that the add/remove cycle can be bound to a single keystroke.
+- **Organize imports**: removes unused imports, and sorts the import specs lexicographically within each import declaration.
+
+### Embedded JSON and YAML files
+
+If you configure your editor to use the CUE LSP for `.json` and `.yaml` files (see [Editor configuration](#editor-configuration) above), then a data file which is embedded into a CUE package with the [`@embed` attribute](https://cuelang.org/docs/reference/command/cue-help-embed/) is treated much like an imported `.cue` file. For example, if your CUE code embeds and constrains a JSON file, then within that JSON file you get completion for field names (correctly quoted for JSON), goto-definition and hover to the CUE schema that constrains it, and find-references from the CUE code into the data file. Completions for values are not offered in data files, because JSON and YAML cannot contain references.
 
 ## Limitations
 
@@ -209,3 +259,7 @@ If you goto-definition from the final `a`, then that will jump to the `a: "hi"` 
 n: 1
 [8, {a: "hi"}, {a: true}][n*1].a
 ```
+
+The static analysis is deliberately a "may" analysis rather than a "must" analysis: where the language server cannot decide statically (for example, which branches of a disjunction survive), it offers all the candidates rather than none. This means goto-definition and completion can occasionally offer targets that full evaluation would rule out.
+
+A consequence of static analysis is that validation errors are not reported as diagnostics: the language server tells you about syntax errors, but not about conflicting values or failed constraints. Use `cue vet` to check your configuration fully.
