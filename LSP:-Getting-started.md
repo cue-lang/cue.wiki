@@ -109,7 +109,7 @@ A community-supported extension [is available](https://extensions.panic.com/exte
 
 ### Advanced
 
-The foundation of CUE's language server is based on Go's `gopls` LSP server. As such, it supports the same `remote` mode of operation. This means you can configure it to listen on a socket (e.g. `cue lsp serve -listen='unix;/run/user/1000/cuelsp/cuelsp'`) and then configure your editor to connect to that socket (e.g. `cue lsp -remote='unix;/run/user/1000/cuelsp/cuelsp'`)
+The foundation of CUE's language server is based on Go's `gopls` LSP server. As such, it supports the same `remote` mode of operation. This means you can configure it to listen on a socket (e.g. `cue lsp serve --listen='unix;/run/user/1000/cuelsp/cuelsp'`) and then configure your editor to connect to that socket (e.g. `cue lsp --remote='unix;/run/user/1000/cuelsp/cuelsp'`)
 
 ## Supported features
 
