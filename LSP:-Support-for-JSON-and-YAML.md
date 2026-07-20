@@ -1,4 +1,4 @@
-The CUE LSP server (see the [Getting Started Guide](https://github.com/cue-lang/cue/wiki/LSP:-Getting-started)) has support for applying schemas to JSON and YAML files. This means that if your editor is configured to do so, it can use the CUE LSP server to offer completions ("intellisense") from your CUE schema, when editing JSON etc.
+The CUE LSP server (see the [Getting Started Guide](https://github.com/cue-lang/cue/wiki/LSP:-Getting-started)) has [support for applying schemas to JSON and YAML files](https://github.com/cue-lang/cue/wiki/LSP:-Getting-started#embedded-json-and-yaml-files). This means that if your editor is configured to do so, it can use the CUE LSP server to offer completions ("intellisense") from your CUE schema, when editing JSON etc.
 
 # How-to
 
