@@ -177,7 +177,7 @@ As you type the `a` on the last line, `age:` will be suggested as a field name.
 
 Typing a `.` after an expression triggers completion of the selectors that are valid at that point, for example the fields of the struct you are indexing into, or the contents of an imported package. Field names that are not valid CUE identifiers are automatically quoted.
 
-This will [work for embedded JSON and YAML files too])https://github.com/cue-lang/cue/wiki/LSP:-Support-for-JSON-and-YAML), which means when editing such JSON and YAML files, you'll get completions based on the schemas with which they're unified.
+This will [work for embedded JSON and YAML files too](https://github.com/cue-lang/cue/wiki/LSP:-Support-for-JSON-and-YAML), which means when editing such JSON and YAML files, you'll get completions based on the schemas with which they're unified.
 
 ### Hover
 
