@@ -27,7 +27,7 @@ package example
 data: [...#schema] @embed(file=data.json)
 ```
 
-This says that the field `data` is a list, and every item in the list must unify with `#schema`, and the list as a whole must unify with `data.json`
+This says that the field `data` is a list, and every item in that list must unify with `#schema`, and the list as a whole must unify with the contents of the file `data.json`.
 
 So now in our editor we open `data.json`:
 
