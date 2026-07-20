@@ -177,6 +177,8 @@ As you type the `a` on the last line, `age:` will be suggested as a field name.
 
 Typing a `.` after an expression triggers completion of the selectors that are valid at that point, for example the fields of the struct you are indexing into, or the contents of an imported package. Field names that are not valid CUE identifiers are automatically quoted.
 
+This will (work for embedded JSON and YAML files too)[https://github.com/cue-lang/cue/wiki/LSP:-Support-for-JSON-and-YAML], which means when editing such JSON and YAML files, you'll get completions based on the schemas with which they're unified.
+
 ### Hover
 
 Hover is used to display relevant documentation in your editor as you "hover over" (or similar) a value. This works exactly the same way as Goto-definition; it works for field values:
@@ -241,7 +243,7 @@ The following code actions are available:
 
 ### Embedded JSON and YAML files
 
-If you configure your editor to use the CUE LSP for `.json` and `.yaml` files (see [Editor configuration](#editor-configuration) above), then a data file which is embedded into a CUE package with the [`@embed` attribute](https://cuelang.org/docs/reference/command/cue-help-embed/) is treated much like an imported `.cue` file. For example, if your CUE code embeds and constrains a JSON file, then within that JSON file you get completion for field names (correctly quoted for JSON), goto-definition and hover to the CUE schema that constrains it, and find-references from the CUE code into the data file. Completions for values are not offered in data files, because JSON and YAML cannot contain references.
+If you configure your editor to use the CUE LSP for `.json` and `.yaml` files (see [Editor configuration](#editor-configuration) above), then a data file which is embedded into a CUE package with the [`@embed` attribute](https://cuelang.org/docs/reference/command/cue-help-embed/) is treated much like an imported `.cue` file. For example, if your CUE code embeds and constrains a JSON file, then within that JSON file (you get completion for field names)[https://github.com/cue-lang/cue/wiki/LSP:-Support-for-JSON-and-YAML] (correctly quoted for JSON), goto-definition and hover to the CUE schema that constrains it, and find-references from the CUE code into the data file. Completions for values are not offered in data files, because JSON and YAML cannot contain references.
 
 ## Limitations
 
