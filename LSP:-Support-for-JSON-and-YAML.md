@@ -41,6 +41,6 @@ So now in our editor we open `data.json`:
 
 If in your editor you place your cursor within that inner object, and your editor is configured to use the CUE LSP for JSON files, then if you ask your editor for completions, you should get offered the fields from `#schema`: `"name"`, `"age"` and `"address"`.
 
-Note that in general this process is very sensitive to the JSON (or YAML) file being parsable. If your typing creates invalid JSON, for example (which is extremely frequent when typing), then parsing may fail, and at that point no completions are offered. For example, an opening `"` which happens when you start a new field, will mean the whole file is unparsable. For this reason, ask for completions *without* typing the opening `"`.
+Note that in general this process is very sensitive to the JSON (or YAML) file being parsable. If your typing creates invalid JSON (which is extremely frequent when typing), then parsing may fail, and at that point no completions are offered. For example, an opening `"` which happens when you start a new field, will mean the whole file is unparsable. For this reason, ask for completions *without* typing the opening `"`.
 
 The library we are currently using for parsing YAML is even more sensitive to this problem, so applying schemas to YAML files in this way may be less successful. We are actively working to improve this situation.
