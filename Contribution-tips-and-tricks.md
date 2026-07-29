@@ -24,6 +24,11 @@ if [ -z "$EMAIL" ]; then
     exit 1
 fi
 
+# Don't sign off other people's commits when rebasing or amending them.
+if [ -n "$GIT_AUTHOR_EMAIL" ] && [ "$GIT_AUTHOR_EMAIL" != "$EMAIL" ]; then
+    exit 0
+fi
+
 git interpret-trailers --if-exists doNothing --trailer \
     "Signed-off-by: $NAME <$EMAIL>" \
     --in-place "$1"
@@ -32,4 +37,3 @@ chmod +x .git/hooks/prepare-commit-msg
 ```
 
 (if you already have a `prepare-commit-msg` hook, adapt it accordingly).
-
